@@ -19,6 +19,7 @@ Static website for INTERLINK teachers. Live at https://asmaasma1111.github.io/ep
 - Plain HTML, CSS and JavaScript. No new libraries.
 - One purpose per screen. Shortest wording with complete meaning. No taglines or helper text.
 - Do not change the levels, statements, marks or report layout unless asked.
+- Before every commit, search the changes for real student names and 10-digit ID numbers. Examples use invented students only.
 - The Report Maker logo is only for the website. The printed reports keep the INTERLINK logo and the school logo.
 - The MKSGT logo is the default. The INTERLINK logo stays on the left of every report.
 - After a change, raise the `?v=` number of the files in `index.html`.
