@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EPP Report Maker</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=23">
+<script>
+  // Apply the saved theme and text size before the page paints.
+  try {
+    var t = localStorage.getItem('erm-theme'); if (t) document.documentElement.dataset.theme = t;
+    var s = localStorage.getItem('erm-text'); if (s) document.documentElement.style.fontSize = s + 'px';
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/logo/logo-wide.svg">
+          <img class="brand-mark" src="assets/logo/logo-stacked.svg" alt="Report Maker">
+        </picture>
+      </h1>
+    </div>
+    <p class="now" id="brandSub">EPP · Level 1 Final Report</p>
+    <div class="side-menu">
+      <button type="button" class="side-item" data-step="guide" id="openGuide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 17v.01"/></svg>How to use</button>
+      <button type="button" class="side-item" data-step="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500M12 8v4.500l3 2"/></svg>History</button>
+      <button type="button" class="side-item" id="newClass"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Start a new class</button>
+    </div>
+    <div class="tools">
+      <div class="tool-row">
+        <span>Theme</span>
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light">Day</button>
+          <button type="button" data-theme-set="dark">Night</button>
+        </div>
+      </div>
+      <div class="tool-row">
+        <span>Text size</span>
+        <div class="seg" role="group" aria-label="Text size">
+          <button type="button" data-text="-1" aria-label="Smaller text">A−</button>
+          <button type="button" data-text="1" aria-label="Bigger text">A+</button>
+        </div>
+      </div>
+      <p class="privacy">Everything you type stays in this browser on this device. Nothing is sent online.</p>
+    </div>
+  </aside>
+
+  <main>
+    <nav class="ribbon" aria-label="Steps">
+      <button type="button" class="step" data-step="details"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span><b>Class details</b><small>Logo and term</small><span class="step-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <button type="button" class="step" data-step="students"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.500M18 14.500c2 .8 3.500 2.600 3.500 5.500"/></svg></span><b id="navStep2">Students and scores</b><small id="navStudents">No students yet</small><span class="step-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <button type="button" class="step" data-step="download"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg></span><b>Download</b><small>ZIP or one PDF</small><span class="step-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    </nav>
+
+    <!-- Step 1 -->
+    <section class="panel" id="step-details" data-panel="details">
+      <h2 class="sr">Class details</h2>
+      <div class="box">
+        <h3>Logos</h3>
+        <div class="logos">
+          <div class="logo-side">
+            <b>INTERLINK</b>
+            <div class="logo-frame"><img src="assets/interlink.jpg" alt="INTERLINK International Institutes"></div>
+          </div>
+          <div class="logo-side">
+            <b>Your school</b>
+            <div class="logo-drop" id="logoDrop">
+              <img id="logoPreview" src="assets/school-mksgt.jpg" alt="School logo on the reports">
+              <span class="drop-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M4 16v4h16v-4"/></svg>Drop your logo here</span>
+              <div class="btn-row">
+                <label class="btn primary file-btn"><span id="logoLabel">Upload your logo</span><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+                <button type="button" class="btn ghost" id="logoReset" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+      <h3>Report title</h3>
+      <div class="title-preview" aria-live="polite">
+        <span id="titlePreview">LEVEL 1 FINAL REPORT – SEMESTER ___ (TERM ___/ _____)</span>
+      </div>
+      </div>
+
+      <div class="box">
+      <h3>Class</h3>
+      <div class="grid">
+        <label class="field"><span>Level</span>
+          <select id="level"></select>
+        </label>
+        <label class="field two-wide"><span>Report</span>
+          <select id="type"><option value="midterm">Midterm Report</option><option value="final">Final Report</option></select>
+        </label>
+        <label class="field wide"><span>Project title <em>(optional)</em></span>
+          <input id="project" maxlength="60" placeholder="e.g. Problem-Solution Essay">
+        </label>
+        <label class="field"><span>Semester</span>
+          <select id="semester"><option value="">Choose</option><option>1</option><option>2</option></select>
+        </label>
+        <label class="field"><span>Term</span>
+          <input id="term" inputmode="numeric" maxlength="4" placeholder="e.g. 1">
+        </label>
+        <label class="field"><span>Year</span>
+          <input id="year" maxlength="12" placeholder="e.g. 2026">
+        </label>
+        <label class="field wide"><span>Period of assessment</span>
+          <input id="period" maxlength="80" placeholder="e.g. September 6th – October 29th 2026">
+        </label>
+      </div>
+
+      </div>
+
+      <div class="box">
+      <h3>Signatures</h3>
+      <p class="hint">Leave a name empty to print a line for signing by hand.</p>
+      <div class="grid">
+        <label class="field wide"><span>Course Instructor's name <em>(optional)</em></span>
+          <input id="instructor" maxlength="60" placeholder="e.g. Dr. Asma Khattala">
+        </label>
+        <label class="field" data-final><span>Countersigned by (title)</span>
+          <input id="countersignTitle" maxlength="40" placeholder="School Principal">
+        </label>
+        <label class="field" data-final><span>Their name <em>(optional)</em></span>
+          <input id="countersignName" maxlength="60" placeholder="e.g. Ms. Hanan Al-Harbi">
+        </label>
+      </div>
+
+      </div>
+
+      <div class="panel-foot">
+        <button type="button" class="btn primary" data-goto="students">Next: students →</button>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="panel" id="step-students" data-panel="students" hidden>
+      <h2 class="sr">Students <span id="studentsSoft">and scores</span></h2>
+
+      <div class="ways" id="pasteBox" hidden>
+        <div class="box way">
+          <h3><span class="way-num">1</span>Upload a class file</h3>
+          <p>Names, ID numbers, <span data-final>scores</span><span data-midterm>levels</span> and comments fill in by themselves.</p>
+          <ol>
+            <li>Copy this prompt.</li>
+            <li>Paste it into your AI and add your notes.</li>
+            <li>Upload the file it gives you.</li>
+          </ol>
+          <pre class="prompt" id="filePrompt" tabindex="0" aria-label="Prompt for a class file"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" data-copy="filePrompt">Copy the prompt</button>
+            <label class="btn primary file-btn">Upload the file<input type="file" id="uploadClass" accept=".json,.txt,application/json,text/plain"></label>
+          </div>
+        </div>
+        <div class="box way">
+          <h3><span class="way-num">2</span>Paste names and ID numbers</h3>
+          <p>You type the <span data-final>scores</span><span data-midterm>levels</span> and comments.</p>
+          <ol>
+            <li>Copy this prompt.</li>
+            <li>Paste it into your AI and add your list.</li>
+            <li>Paste its answer below.</li>
+          </ol>
+          <pre class="prompt" id="listPrompt" tabindex="0" aria-label="Prompt for a list of names"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" data-copy="listPrompt">Copy the prompt</button>
+          </div>
+          <textarea id="pasteText" rows="5" aria-label="Names and ID numbers" placeholder="Sara Example, 1000000001&#10;Noura Example, 1000000002"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="pasteAdd">Add these students</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="students">
+        <div class="box student-list-wrap">
+          <h3>Students</h3>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" id="addStudent">+ Add a student</button>
+            <button type="button" class="btn secondary" id="togglePaste" aria-expanded="false">Add a class</button>
+          </div>
+          <ol class="student-list" id="studentList" aria-label="Students"></ol>
+          <p class="empty" id="emptyList">No students yet.</p>
+        </div>
+
+        <div class="box editor" id="editor" hidden>
+          <div class="grid two">
+            <label class="field"><span>Student's name</span>
+              <input id="sName" maxlength="70" autocomplete="off">
+            </label>
+            <label class="field"><span>ID</span>
+              <input id="sId" maxlength="20" inputmode="numeric" autocomplete="off">
+            </label>
+          </div>
+          <p class="warn" id="arabicWarn" hidden>Please type the name in English letters. The report font cannot print Arabic letters.</p>
+
+          <div class="scores" id="scores"></div>
+
+          <div class="totals" data-final>
+            <div><span>Language Proficiency</span><b id="tLp">–</b></div>
+            <div><span>Overall Score</span><b id="tTotal">–</b></div>
+            <div><span>Grade Letter</span><b id="tGrade" class="grade">–</b></div>
+          </div>
+
+          <label class="field wide"><span>Comment <em data-final>(prints under the Overall Score)</em></span>
+            <textarea id="sComment" rows="4" maxlength="900"></textarea>
+          </label>
+          <p class="hint" id="commentHint"></p>
+
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="previewOne">Preview report</button>
+            <button type="button" class="btn secondary" id="downloadOne">Download this report</button>
+          </div>
+          <div class="btn-row nav-row">
+            <button type="button" class="btn ghost" id="prevStudent">← Previous</button>
+            <button type="button" class="btn primary" id="saveNext">Save and next →</button>
+            <button type="button" class="btn danger ghost" id="removeStudent">Remove student</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <button type="button" class="btn primary" data-goto="download">Next: download →</button>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="panel" id="step-download" data-panel="download" hidden>
+      <h2 class="sr">Download the reports</h2>
+      <div class="box">
+        <h3 id="readySummary">No students yet.</h3>
+        <ul class="not-ready" id="notReady"></ul>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>ZIP file</h3>
+          <p>A separate PDF for each student</p>
+          <button type="button" class="btn primary" id="zipAll">Download ZIP</button>
+        </div>
+        <div class="card">
+          <h3>One PDF</h3>
+          <p>Every report in one file, ready to print</p>
+          <button type="button" class="btn primary" id="pdfAll">Download one PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="panel" id="step-history" data-panel="history" hidden>
+      <div class="box">
+        <h2>History</h2>
+        <div class="history-tools" id="historyTools" hidden>
+          <label class="check"><input type="checkbox" id="historyAll">Select all</label>
+          <button type="button" class="btn small danger ghost" id="historyDelete">Delete selected</button>
+        </div>
+        <ul class="history" id="historyList"></ul>
+        <p class="empty" id="historyEmpty">No classes yet.</p>
+      </div>
+    </section>
+    <!-- Guide -->
+    <section class="panel" id="step-guide" data-panel="guide" hidden>
+      <h2 class="sr">How to use</h2>
+      <details class="box guide">
+        <summary><h3><span class="way-num">1</span>Class details</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <img src="guide/details.jpg" alt="Class details, with the logo window, level, report and term numbered" width="1400" height="1196" loading="lazy">
+        <ol>
+          <li><b>Drop your logo here.</b> It prints on the right of every report.</li>
+          <li><b>Choose the level and the report.</b> The right statements load by themselves.</li>
+          <li><b>Type the term and the year.</b> They print in the title, and the dates fill in.</li>
+        </ol>
+      </details>
+      <details class="box guide">
+        <summary><h3><span class="way-num">2</span>Add your class</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <img src="guide/class.jpg" alt="The two ways to add a class, with their buttons numbered" width="1400" height="1038" loading="lazy">
+        <ol>
+          <li><b>Copy the prompt for your AI.</b> It makes one file with everything in it.
+            <pre class="prompt" id="guideFilePrompt" tabindex="0" aria-label="Prompt for a class file"></pre>
+            <button type="button" class="btn secondary" data-copy="guideFilePrompt">Copy the prompt</button>
+          </li>
+          <li><b>Upload that file.</b> Names, ID numbers, scores and comments fill in.</li>
+          <li><b>Or paste names and ID numbers here.</b> You type the scores yourself.
+            <pre class="prompt" id="guideListPrompt" tabindex="0" aria-label="Prompt for a list of names"></pre>
+            <button type="button" class="btn secondary" data-copy="guideListPrompt">Copy the prompt</button>
+          </li>
+        </ol>
+      </details>
+      <details class="box guide">
+        <summary><h3><span class="way-num">3</span>Scores and comments</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <img src="guide/scores.jpg" alt="One student open, with the name, score, comment, preview and save buttons numbered" width="1400" height="1165" loading="lazy">
+        <ol>
+          <li><b>Click a student.</b> That student's report opens.</li>
+          <li><b>Type the score.</b> The level and the statement fill in.</li>
+          <li><b>Write your comment.</b> It prints on the report.</li>
+          <li><b>Preview the report.</b> You see the page before you print it.</li>
+          <li><b>Save and go to the next student.</b> Your work stays on this device.</li>
+        </ol>
+      </details>
+      <details class="box guide">
+        <summary><h3><span class="way-num">4</span>Download</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <img src="guide/download.jpg" alt="The two download buttons, numbered" width="1400" height="390" loading="lazy">
+        <ol>
+          <li><b>Download the ZIP file.</b> You get one PDF for each student, ready to send.</li>
+          <li><b>Download one PDF.</b> You get all the reports together, ready to print and sign.</li>
+        </ol>
+      </details>
+      <details class="box guide">
+        <summary><h3><span class="way-num">5</span>Keep your class</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <img src="guide/keep.jpg" alt="History and Start a new class in the side menu, numbered" width="1400" height="534" loading="lazy">
+        <ol>
+          <li><b>Open History.</b> Older copies of your class are kept there.</li>
+          <li><b>Start a new class.</b> The old class stays in History.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+</div>
+
+<dialog id="previewDialog" aria-labelledby="previewTitle">
+  <div class="dialog-head">
+    <h2 id="previewTitle">Preview</h2>
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="previewDownload">Download</button>
+      <button type="button" class="btn ghost" id="previewClose">Close</button>
+    </div>
+  </div>
+  <iframe id="previewFrame" title="Report preview"></iframe>
+</dialog>
+
+<dialog id="askDialog" class="ask" aria-labelledby="askTitle" aria-describedby="askText">
+  <h2 id="askTitle"></h2>
+  <p id="askText"></p>
+  <div class="btn-row">
+    <button type="button" class="btn primary" id="askYes"></button>
+    <button type="button" class="btn ghost" id="askNo">Cancel</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="statements.js?v=23"></script>
+<script src="midterm.js?v=23"></script>
+<script src="report.js?v=23"></script>
+<script src="terms.js?v=23"></script>
+<script src="history.js?v=23"></script>
+<script src="logo.js?v=23"></script>
+<script src="classfile.js?v=23"></script>
+<script src="app.js?v=23"></script>
+</body>
+</html>
